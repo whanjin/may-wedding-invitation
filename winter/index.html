@@ -1,0 +1,85 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>첫돌 초대장 · The Birthday Express</title>
+<style>
+@font-face{font-family:pen;src:url(../script.ttf)}
+*{box-sizing:border-box}body{margin:0;background:#dcded8;color:#293f58;font:16px/1.9 'AppleMyungjo','Batang',Georgia,serif;text-align:center;word-break:keep-all}
+main{margin:auto;max-width:490px;background:#fff8eb;overflow:hidden;box-shadow:0 4px 40px #28354430}
+button,a{appearance:none;font:inherit;color:inherit;cursor:pointer;background:none;border:none;text-decoration:none;padding:0;touch-action:manipulation}button:active,a:active{opacity:.7}
+header{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:18px 0;gap:20px;background:linear-gradient(115deg,#fffbef,#f4e6cf)}
+.art{position:relative;width:min(94%,54svh);container-type:inline-size;box-shadow:2px 6px 14px #66482833;overflow:hidden}
+img{display:block;width:100%}.rail{position:absolute;inset:0 3.5%;overflow:hidden}.train{position:absolute;width:89%;bottom:17.9%;left:5.5%;filter:drop-shadow(1px 3px 2px #62371b60);animation:arrive 2.8s cubic-bezier(.2,.55,.21,1) both}
+@keyframes arrive{0%{transform:translateX(110%)}85%{transform:translateX(-1.2%)}100%{transform:none}}
+.title{position:absolute;top:23%;width:100%;text-shadow:0 1px 1px #fffa;animation:appear 1.3s both}
+@keyframes appear{from{opacity:0;transform:translateY(-10px)}}
+h1{font:400 17cqw/1.06 pen;margin:1.8cqw 0 .5cqw}
+.k{font-size:5.5cqw;letter-spacing:.08em}small{font:11px Georgia;letter-spacing:.2em;text-transform:uppercase;color:#876039}
+.title small{font-size:2.9cqw;color:#3a516c}.date{font:3.4cqw Georgia;letter-spacing:.16em;margin-top:3cqw}
+.btn{display:inline-block;font:14px/1.4 system-ui;padding:14px 22px;border:1px solid #50677b;border-radius:40px;margin:4px 2px}
+.blue{background:#314e6c;color:#fff9e9;box-shadow:0 4px 7px #26364a26}
+#read{font:16px serif;letter-spacing:.08em;padding:16px 32px}
+#skip{display:block;font:13px system-ui;padding:13px;margin:auto}
+i{position:absolute;top:-12px;background:#fffc;border-radius:50%;animation:snow linear infinite;pointer-events:none}
+@keyframes snow{to{transform:translate(20px,134cqw)}}
+section{padding:58px 18px}h2{font:400 44px/1.25 pen;margin:8px 0 22px}
+p{font-size:15px;line-height:2.15;margin:20px auto}#story{background:linear-gradient(90deg,#baa99142,transparent 5%,transparent 98%,#bd9e8040);transform-origin:left;position:relative}
+.turn{animation:turn .95s ease-out}@keyframes turn{from{transform:perspective(900px) rotateY(-80deg);opacity:.4}}
+#story img{width:47%;margin:28px auto 0}
+#pass{background:#dfebef;padding-bottom:45px}
+#roll{width:90%;max-width:340px;margin:35px auto 0;position:relative;padding-bottom:80px;--h:0px}
+.rod{height:10px;border-radius:10px;background:linear-gradient(#966535,#f5d393 34%,#b07a40 86%);box-shadow:0 3px 5px #52341940;position:relative}
+#sheet{height:var(--h);overflow:hidden;background:linear-gradient(#ead5b6,#fffaf0 10%,#fffaf0 91%,#dac5a9);width:94%;margin:auto;box-shadow:1px 4px 9px #53442530}
+#roll:not(.drag) #sheet{transition:height .6s ease-out}
+.ticket{height:258px;padding-top:22px;font-size:15px;line-height:1.85}.ticket strong{display:block;font:400 33px Georgia;margin:12px 0 4px}.ticket hr{width:87%;border:none;border-top:1px dashed #b89664;margin:14px auto}
+#pull{position:absolute;bottom:0;left:50%;transform:translateX(-50%);touch-action:none;width:94px;height:80px}
+#pull span{display:block;width:34px;margin:auto;height:80px;padding-top:10px;clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);background:linear-gradient(90deg,#324e70,#6589a5 35%,#385379);color:white;font-size:22px}
+#timer{font:21px Georgia;letter-spacing:.05em;margin:22px auto}
+#place{padding-bottom:40px}#addr{font:17px/1.6 Georgia;margin:16px 0}#notice{font:14px system-ui}
+footer{border-top:1px dashed #bc9e71;padding:26px 0 44px}footer button{padding:10px;font:14px system-ui}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+[hidden]{display:none!important}</style>
+<main><header><div class="art"><img src="winter.webp" alt="가랜드 아래 눈 내리는 작은 마을"><div class="rail"><img class="train" src="train.webp" alt="한복 입은 아기 곰과 첫돌 케이크를 실은 기차"></div>
+<div class="title"><small>✦　First Birthday　✦</small><h1 id="name">One</h1><div class="k" id="title">첫 번째 생일</div><div class="date" id="short"></div></div></div>
+<div><button id="read" class="blue btn">초대장 펼치기　→</button><button id="skip">시간과 장소 바로 보기</button></div></header>
+<section id="story"><small>Chapter 01　·　겨울 편지</small><h2>The Birthday Express</h2>
+<p>눈이 소복이 쌓인 작은 마을에<br>꼬마 기차 한 대가 들어옵니다.<br>마지막 칸에는 촛불 하나를 켠<br>생일 케이크가 실려 있어요.</p>
+<p>처음 눈을 맞추고, 처음 소리 내어 웃고,<br>그렇게 작은 처음들이 모여<br>어느새 <span id="child">우리 아이</span>의 첫돌이 되었습니다.</p>
+<p>한 해 동안 보내주신 사랑에 감사드려요.<br>첫 생일을 함께 축하해 주세요.</p>
+<img src="train.webp" alt=""><button class="btn" id="go">생일 기차표 보기　↓</button></section>
+<section id="pass"><small>Chapter 02　·　초대권</small><h2>Birthday Ticket</h2>
+<div id="roll"><div class="rod"></div><div id="sheet" aria-hidden="true"><div class="ticket"><small>★　Birthday Express　★</small><strong id="day"></strong><div id="when"></div>미국 동부 시간 · ET<hr><b id="room"></b><br><span id="city"></span></div></div><div class="rod"></div><button id="pull" aria-label="생일 기차표 펼치기"><span>⌄</span></button></div>
+<div id="hint">리본을 당기거나 톡 눌러보세요</div><div hidden id="more"><div id="timer"></div><button class="btn blue" id="save">캘린더에 저장</button></div></section>
+<section id="place"><small>Chapter 03　·　오시는 길</small><h2 id="venue"></h2><div id="hall"></div><p id="addr"></p><a target="_blank" rel="noopener noreferrer" id="map" class="btn blue">Google 지도</a><button class="btn" id="copy">주소 복사</button><div id="notice" role="status"></div><p id="parking"></p></section>
+<footer><button id="again">↺　기차 다시 보기</button></footer></main>
+<script>
+const $=id=>document.getElementById(id), put=(id,v)=>$(id).textContent=v
+let data
+try{data=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(location.hash.slice(1).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))))}catch{}
+if(!data){$('skip').remove();for(const id of ['pass','place','go'])$(id).remove()}
+const motion=!matchMedia('(prefers-reduced-motion:reduce)').matches
+function jump(id){$(id).scrollIntoView({block:'start',behavior:motion?'smooth':'instant'})}
+$('read').onclick=()=>{$('story').classList.add('turn');jump('story')}
+$('again').onclick=()=>{scrollTo(0,0);let t=document.querySelector('.train');t.style.animation='none';void t.offsetHeight;t.style.animation=''}
+for(let i=0;i<34;i++){let snow=document.createElement('i'),d=Math.random()*4+2;snow.style.cssText='width:'+d+'px;height:'+d+'px;left:'+Math.random()*95+'%;animation-duration:'+(8+Math.random()*8)+'s;animation-delay:-'+Math.random()*16+'s';document.querySelector('.rail').append(snow)}
+if(data){
+const [name,ko,start,end,venue,hall,addr,parking]=data
+const date=new Date(start),zone={timeZone:'America/New_York'},fmt=(d,opt)=>d.toLocaleString('en-US',{...zone,...opt}),clock=d=>d.toLocaleTimeString('ko-KR',{...zone,hour:'numeric',minute:'2-digit',hour12:true})
+put('name',name);put('title',ko+'의 첫돌');put('child',ko);put('short',fmt(date,{month:'short',day:'numeric',year:'numeric'}).toUpperCase())
+put('day',fmt(date,{month:'short',day:'numeric',year:'numeric'}));put('when',date.toLocaleDateString('ko-KR',{...zone,weekday:'long'})+' '+clock(date)+' – '+clock(new Date(end)))
+put('venue',venue);put('hall',hall);put('room',venue+' · '+hall);put('city',addr.split(',').slice(1).join(',').trim());put('addr',addr);put('parking',parking)
+$('map').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(venue+' '+addr)
+const roll=$('roll'),pull=$('pull')
+function openTicket(){roll.classList.remove('drag');roll.style.setProperty('--h','258px');$('sheet').removeAttribute('aria-hidden');$('hint').hidden=pull.disabled=true;$('more').hidden=false;setTimeout(()=>jump('pass'),350)}
+$('skip').onclick=()=>{openTicket();jump('pass')};$('go').onclick=()=>jump('pass')
+let y=null
+pull.onpointerdown=e=>{y=e.clientY;pull.setPointerCapture(e.pointerId);roll.classList.add('drag')}
+pull.onpointermove=e=>{if(y!==null)roll.style.setProperty('--h',Math.max(0,Math.min(258,e.clientY-y))+'px')}
+pull.onpointercancel=()=>{y=null;roll.classList.remove('drag');roll.style.setProperty('--h','0px')}
+pull.onpointerup=e=>{if(e.clientY-y < -8)return pull.onpointercancel();y=null;openTicket()}
+pull.onclick=()=>{if(!pull.disabled)openTicket()}
+function tick(){let s=Math.ceil((date-Date.now())/1000);put('timer',s>0?'D−'+Math.floor(s/86400)+'　'+[s/3600,s/60,s].map((v,i)=>String(Math.floor(v)%(i?60:24)).padStart(2,'0')).join(' : '):'Happy Birthday!')}tick();setInterval(tick,1000)
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(addr);put('notice','주소를 복사했어요.')}catch{put('notice','위 주소를 길게 눌러 복사해 주세요.')}}
+$('save').onclick=()=>{
+const utc=d=>new Date(d).toISOString().replace(/[-:]/g,'').split('.')[0]+'Z',esc=s=>s.replace(/[\r\n]/g,' ').replace(/[\\,;]/g,'\\$&')
+let lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Winter Book//Birthday//KO','BEGIN:VEVENT','UID:'+utc(date)+'-birthday@winterbook.invalid','DTSTAMP:'+utc(Date.now()),'DTSTART:'+utc(date),'DTEND:'+utc(end),'SUMMARY:'+esc(ko+'의 첫돌 · '+name),'LOCATION:'+esc(venue+' '+hall+', '+addr),'END:VEVENT','END:VCALENDAR','']
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/calendar;charset=utf-8'}));a.download='First-Birthday.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+}
+</script></html>
